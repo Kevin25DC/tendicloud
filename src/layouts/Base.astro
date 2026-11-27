@@ -134,6 +134,8 @@ const ldJson = ld ? JSON.stringify(ld).replace(/</g, '\\u003c') : '';
         };
         requestAnimationFrame(raf);
       }
+      // El popup de bienvenida detiene el scroll suave mientras está abierto.
+      (window as any).__lenis = lenis;
 
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
         a.addEventListener('click', (e) => {

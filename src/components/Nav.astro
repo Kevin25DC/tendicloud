@@ -7,6 +7,7 @@ const links = [
   { href: '#ficha', label: 'Ficha técnica' },
   { href: '#precios', label: 'Precios' },
   { href: '#preguntas', label: 'Preguntas' },
+  { href: '#demo', label: 'Demo' },
 ];
 ---
 <header class="nav" data-nav>
@@ -20,7 +21,7 @@ const links = [
     </nav>
     <div class="nav-cta">
       <a href={SITE.loginUrl} class="nav-login">Entrar</a>
-      <a href={SITE.signupUrl} class="btn btn-primary btn-sm">Probar gratis</a>
+      <a href={SITE.signupUrl} class="btn btn-primary btn-sm">Solicitar demo</a>
     </div>
     <button class="nav-burger" aria-label="Abrir menú" aria-expanded="false" data-burger>
       <span></span><span></span>
@@ -28,7 +29,7 @@ const links = [
   </div>
   <div class="nav-sheet" data-sheet>
     {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a href={SITE.signupUrl} class="btn btn-primary">Probar {SITE.trialDays} días gratis</a>
+    <a href={SITE.signupUrl} class="btn btn-primary">Solicitar demo gratis</a>
   </div>
 </header>
 

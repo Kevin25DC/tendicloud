@@ -1,11 +1,18 @@
 // Datos comerciales: revisar antes de publicar (precios, contacto y URLs de la app).
 export const SITE = {
   name: 'TendiCloud',
-  signupUrl: '#precios',
+  signupUrl: '#demo',
   loginUrl: '#',
-  email: 'ventas@tendicloud.co',
+  email: 'ventas@tendicloud.com',
   whatsapp: '',
   trialDays: 14,
+};
+
+// Cada tipo de negocio tiene su propia plataforma (admin + API). El formulario de demo envía a la que corresponda.
+// En Vercel: PUBLIC_DEMO_API_TIENDA y PUBLIC_DEMO_API_BILLAR (URL base de cada API, sin barra final).
+export const DEMO_API = {
+  tienda: import.meta.env.PUBLIC_DEMO_API_TIENDA ?? '',
+  billar: import.meta.env.PUBLIC_DEMO_API_BILLAR ?? 'https://pool.tendicloud.com',
 };
 
 export type Plan = {

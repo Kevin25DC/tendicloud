@@ -1,0 +1,148 @@
+---
+// Popup de bienvenida: invita a pedir la demo. Sale una vez por visitante (se vuelve a mostrar a los 7 días si lo cerró).
+---
+<div class="wm" data-wm hidden>
+  <div class="wm-backdrop" data-wm-close></div>
+  <div class="wm-panel" role="dialog" aria-modal="true" aria-labelledby="wm-title" aria-describedby="wm-desc" tabindex="-1">
+    <button class="wm-x" aria-label="Cerrar" data-wm-close>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+    </button>
+    <div class="wm-glow" aria-hidden="true"></div>
+    <img class="wm-mark" src="/logo-mark.webp" alt="" width="113" height="72" />
+    <span class="eyebrow wm-eyebrow">POS en la nube para tiendas y billares</span>
+    <h2 id="wm-title" class="display">Bienvenido a <span class="hl">TendiCloud</span></h2>
+    <p id="wm-desc">Si ya viste nuestras publicaciones y sabes lo que hacemos, te invitamos a <b>solicitar una demo gratis</b>: te mostramos el sistema funcionando con un negocio como el tuyo.</p>
+
+    <p class="wm-q mono">¿Qué tipo de negocio tienes?</p>
+    <div class="wm-choices">
+      <button class="wm-choice" data-wm-type="tienda">
+        <span class="wm-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 9.5l1.6-5h13.8l1.6 5M4 9.5v10h16v-10M3.5 9.5c0 1.4 1.1 2.5 2.6 2.5s2.6-1.1 2.6-2.5c0 1.4 1.1 2.5 2.6 2.5h1.4c1.5 0 2.6-1.1 2.6-2.5 0 1.4 1.1 2.5 2.6 2.5s2.6-1.1 2.6-2.5M9.5 19.5v-5h5v5" /></svg>
+        </span>
+        <span class="wm-txt"><b>Tienda</b><small>Minimercado, droguería, ferretería…</small></span>
+      </button>
+      <button class="wm-choice" data-wm-type="billar">
+        <span class="wm-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.6" /><path d="M11.2 10.6h1.6v2.8" /></svg>
+        </span>
+        <span class="wm-txt"><b>Billar</b><small>Mesas por tiempo, consumo y caja</small></span>
+      </button>
+    </div>
+
+    <div class="wm-actions">
+      <button class="btn btn-primary btn-lg" data-wm-type="">Solicitar mi demo gratis
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </button>
+      <button class="wm-skip" data-wm-close>Ahora no, quiero ver la página y los servicios</button>
+    </div>
+    <p class="wm-foot mono">Sin tarjeta · Sin compromiso · Respuesta en menos de 24 h</p>
+  </div>
+</div>
+
+<style is:global>
+  .wm { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; }
+  .wm[hidden] { display: none; }
+  .wm-backdrop { position: absolute; inset: 0; background: rgba(3, 7, 14, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity .45s var(--ease); }
+  .wm-panel {
+    position: relative; width: min(560px, 100%); max-height: calc(100dvh - 40px); overflow-x: hidden; overflow-y: auto;
+    padding: clamp(30px, 5vw, 48px) clamp(22px, 5vw, 44px) clamp(24px, 4vw, 34px);
+    border-radius: 28px; text-align: center; outline: none;
+    border: 1px solid transparent;
+    background: linear-gradient(180deg, #0e1c33, #070f1d) padding-box,
+                linear-gradient(160deg, rgba(111, 214, 255, .7), rgba(140, 175, 225, .08) 45%, rgba(47, 128, 224, .5)) border-box;
+    box-shadow: 0 50px 120px -30px rgba(0, 0, 0, .8), 0 0 80px -20px rgba(47, 128, 224, .45);
+    opacity: 0; transform: translateY(24px) scale(.96);
+    transition: opacity .5s var(--ease), transform .6s var(--ease);
+  }
+  .wm.on .wm-backdrop { opacity: 1; }
+  .wm.on .wm-panel { opacity: 1; transform: none; }
+  .wm-glow { position: absolute; inset: -40% -20% auto; height: 80%; pointer-events: none; background: radial-gradient(50% 50% at 50% 50%, rgba(79, 184, 245, .22), transparent 70%); }
+  .wm-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--ink-2); transition: background .2s, color .2s; z-index: 1; }
+  .wm-x:hover { background: rgba(140, 175, 225, .1); color: var(--ink); }
+  .wm-x svg { width: 16px; height: 16px; }
+  .wm-mark { position: relative; height: 54px; width: auto; margin: 0 auto 18px; filter: drop-shadow(0 10px 30px rgba(79, 184, 245, .5)); animation: cta-float 5s ease-in-out infinite; }
+  .wm-eyebrow { position: relative; }
+  .wm h2 { position: relative; margin-top: 14px; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.04em; }
+  .wm-panel > p#wm-desc { position: relative; max-width: 44ch; margin: 16px auto 0; color: var(--ink-2); font-size: 15.5px; }
+  .wm-panel b { color: var(--ink); font-weight: 600; }
+  .wm-q { position: relative; margin-top: 26px; color: var(--ink-3); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .wm-choices { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .wm-choice {
+    display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; text-align: left;
+    border: 1px solid var(--line-2); background: rgba(5, 10, 20, .5);
+    transition: border-color .25s, background .25s, transform .35s var(--ease);
+  }
+  .wm-choice:hover { border-color: rgba(79, 184, 245, .6); background: rgba(47, 128, 224, .12); transform: translateY(-2px); }
+  .wm-ico { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(47, 128, 224, .16); color: var(--cyan); }
+  .wm-ico svg { width: 22px; height: 22px; }
+  .wm-txt { display: grid; gap: 2px; }
+  .wm-txt b { font: 700 15px var(--f-display); }
+  .wm-txt small { color: var(--ink-3); font-size: 12px; line-height: 1.35; }
+  .wm-actions { position: relative; display: grid; gap: 6px; margin-top: 22px; }
+  .wm-actions .btn { width: 100%; }
+  .wm-skip { padding: 12px; color: var(--ink-2); font-size: 14px; transition: color .2s; }
+  .wm-skip:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .wm-foot { position: relative; margin-top: 6px; color: var(--ink-3); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+  @media (max-width: 480px) { .wm-choices { grid-template-columns: 1fr; } .wm-panel { border-radius: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .wm-panel, .wm-backdrop { transition: none; } .wm-mark { animation: none; } }
+</style>
+
+<script>
+  const KEY = 'tc_welcome_seen_at';
+  const REPEAT_MS = 7 * 24 * 60 * 60 * 1000;
+  const root = document.querySelector<HTMLElement>('[data-wm]');
+
+  if (root) {
+    const panel = root.querySelector<HTMLElement>('.wm-panel')!;
+    const lenis = () => (window as any).__lenis as { stop(): void; start(): void; scrollTo(t: Element, o?: object): void } | null;
+    let lastFocus: Element | null = null;
+
+    const seenRecently = () => {
+      try { return Date.now() - Number(localStorage.getItem(KEY) || 0) < REPEAT_MS; } catch { return false; }
+    };
+    const markSeen = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch { /* modo privado */ } };
+
+    const open = () => {
+      lastFocus = document.activeElement;
+      root.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      lenis()?.stop();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('on')));
+      panel.focus();
+    };
+    const close = (then?: () => void) => {
+      markSeen();
+      root.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      lenis()?.start();
+      setTimeout(() => {
+        root.hidden = true;
+        if (then) then(); else (lastFocus as HTMLElement | null)?.focus?.();
+      }, 380);
+    };
+    const goToDemo = (type: string) => close(() => {
+      if (type) dispatchEvent(new CustomEvent('tc:demo-type', { detail: type }));
+      const target = document.getElementById('demo');
+      if (!target) return;
+      const l = lenis();
+      if (l) l.scrollTo(target, { offset: -72 }); else target.scrollIntoView();
+      setTimeout(() => (document.querySelector<HTMLElement>(type ? '[name="business_name"]' : '[data-demo-type]'))?.focus({ preventScroll: true }), 1200);
+    });
+
+    root.querySelectorAll('[data-wm-close]').forEach((el) => el.addEventListener('click', () => close()));
+    root.querySelectorAll<HTMLElement>('[data-wm-type]').forEach((el) => el.addEventListener('click', () => goToDemo(el.dataset.wmType || '')));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const items = [...panel.querySelectorAll<HTMLElement>('button, a[href]')];
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // ?bienvenida=1 fuerza el popup (útil para revisarlo); no sale si el visitante llegó directo al formulario.
+    const force = new URLSearchParams(location.search).has('bienvenida');
+    if (force || (!seenRecently() && location.hash !== '#demo')) setTimeout(open, force ? 300 : 1400);
+  }
+</script>

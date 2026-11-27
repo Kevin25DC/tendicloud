@@ -1,0 +1,250 @@
+---
+import { DEMO_API, SITE, contactHref } from '../config';
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const perks = [
+  ['Una demo guiada en vivo', 'Te mostramos el sistema con un negocio como el tuyo: ventas, caja, inventario y reportes.'],
+  ['Tu cuenta lista para probar', 'Si te sirve, activamos tu propio espacio con datos de prueba para que lo uses sin compromiso.'],
+  ['Te acompañamos en el arranque', 'Cargamos tus productos y configuramos impresora, lector y facturación contigo.'],
+];
+---
+<section class="sec demo" id="demo">
+  <div class="wrap demo-grid">
+    <div class="demo-copy">
+      <span class="eyebrow" data-reveal>Solicita tu demo</span>
+      <h2 class="sec-title" data-split>Míralo funcionando en <span class="hl">tu negocio.</span></h2>
+      <p class="sec-lead" data-reveal style="--d:.15s">Cuéntanos si tienes una tienda o un billar y te contactamos para agendar una demo gratis, sin tarjeta y sin compromiso.</p>
+      <ul class="demo-perks">
+        {perks.map(([t, d], i) => (
+          <li data-reveal style={`--d:${0.2 + i * 0.1}s`}>
+            <span class="demo-num mono">0{i + 1}</span>
+            <div><b>{t}</b><p>{d}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p class="demo-alt" data-reveal>¿Prefieres escribirnos? <a href={contactHref}>{SITE.whatsapp ? 'WhatsApp' : SITE.email}</a></p>
+    </div>
+
+    <div class="demo-card" data-reveal style="--d:.1s">
+      <form class="demo-form" data-demo-form novalidate data-api-tienda={DEMO_API.tienda} data-api-billar={DEMO_API.billar}>
+        <div class="f-row">
+          <label class="f full">
+            <span>Tipo de negocio <i>*</i></span>
+            <div class="f-select">
+              <select name="business_type" required data-demo-type>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="tienda">Tienda, minimercado o negocio de mostrador</option>
+                <option value="billar">Billar o sala de juegos con mesas</option>
+              </select>
+            </div>
+          </label>
+        </div>
+        <div class="f-row">
+          <label class="f">
+            <span data-label-business>Nombre del negocio <i>*</i></span>
+            <input name="business_name" required minlength="2" maxlength="120" autocomplete="organization" placeholder="Ej.: Minimercado La 14" />
+          </label>
+          <label class="f">
+            <span>Ciudad</span>
+            <input name="city" maxlength="80" autocomplete="address-level2" placeholder="Ej.: Montería" />
+          </label>
+        </div>
+        <div class="f-row">
+          <label class="f full">
+            <span>Tu nombre <i>*</i></span>
+            <input name="contact_name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Nombre y apellido" />
+          </label>
+        </div>
+        <div class="f-row">
+          <label class="f">
+            <span>Celular / WhatsApp <i>*</i></span>
+            <input name="phone" type="tel" required minlength="7" maxlength="40" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" />
+          </label>
+          <label class="f">
+            <span>Correo <i>*</i></span>
+            <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+          </label>
+        </div>
+        <div class="f-row">
+          <label class="f full">
+            <span>¿Qué te gustaría ver en la demo?</span>
+            <textarea name="message" rows="3" maxlength="1500" data-demo-msg placeholder="Cuéntanos cuántas cajas tienes, si facturas electrónicamente, qué usas hoy…"></textarea>
+          </label>
+        </div>
+        <label class="f-hp" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="f-check">
+          <input type="checkbox" name="accepts_privacy" required />
+          <span>Autorizo a TendiCloud a tratar mis datos para contactarme sobre la demo (Ley 1581 de 2012).</span>
+        </label>
+        <p class="f-error" role="alert" data-demo-error hidden></p>
+        <button class="btn btn-primary btn-lg f-submit" type="submit" data-demo-submit>
+          <span data-demo-label>Solicitar demo gratis</span> <Fragment set:html={arrow} />
+        </button>
+        <p class="f-note mono">Respuesta en menos de 24 horas hábiles</p>
+      </form>
+
+      <div class="demo-ok" data-demo-ok hidden tabindex="-1">
+        <div class="ok-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+        <h3 class="display">¡Solicitud recibida!</h3>
+        <p data-demo-ok-text>Te contactaremos pronto para agendar tu demo.</p>
+        <a href="#top" class="btn btn-line">Seguir viendo la página</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .demo { scroll-margin-top: 72px; }
+  .demo::before {
+    content: ''; position: absolute; inset: 10% 0 auto; height: 70%; pointer-events: none;
+    background: radial-gradient(45% 60% at 80% 40%, rgba(47, 128, 224, .16), transparent 70%);
+  }
+  .demo-grid { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .demo-perks { display: grid; gap: 22px; margin-top: 40px; }
+  .demo-perks li { display: flex; gap: 18px; }
+  .demo-num { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-2); border-radius: 12px; color: var(--sky); font-size: 13px; }
+  .demo-perks b { font: 700 17px var(--f-display); letter-spacing: -.01em; }
+  .demo-perks p { margin-top: 4px; color: var(--ink-2); font-size: 14.5px; }
+  .demo-alt { margin-top: 36px; color: var(--ink-3); font-size: 14px; }
+  .demo-alt a { color: var(--sky); border-bottom: 1px solid rgba(79, 184, 245, .35); }
+
+  .demo-card {
+    position: relative; padding: clamp(26px, 3.4vw, 40px); border-radius: 24px;
+    border: 1px solid transparent;
+    background: linear-gradient(180deg, #0d1a2e, #09121f) padding-box,
+                linear-gradient(160deg, rgba(79, 184, 245, .55), rgba(140, 175, 225, .1) 40%, rgba(47, 128, 224, .35)) border-box;
+    box-shadow: 0 40px 100px -40px rgba(47, 128, 224, .55);
+  }
+  .demo-form { display: grid; gap: 16px; }
+  .demo-form[hidden] { display: none; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .f { display: grid; gap: 8px; }
+  .f.full { grid-column: 1 / -1; }
+  .f > span { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .f i { font-style: normal; color: var(--sky); }
+  .f input, .f select, .f textarea {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line-2);
+    background: rgba(5, 10, 20, .6); color: var(--ink); font: 400 15px var(--f-body);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .f textarea { resize: vertical; min-height: 90px; }
+  .f input::placeholder, .f textarea::placeholder { color: var(--ink-3); }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(79, 184, 245, .15); background: rgba(5, 10, 20, .85); }
+  .f .bad { border-color: var(--warn); }
+  .f-select { position: relative; }
+  .f-select::after { content: ''; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border: solid var(--ink-2); border-width: 0 1.6px 1.6px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .f select { appearance: none; padding-right: 40px; cursor: pointer; }
+  .f select:invalid { color: var(--ink-3); }
+  .f select option { background: #0a1424; color: var(--ink); }
+  .f-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .f-check { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .f-check input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+  .f-error { padding: 12px 14px; border-radius: 12px; background: rgba(255, 181, 71, .1); border: 1px solid rgba(255, 181, 71, .35); color: #ffd28a; font-size: 14px; }
+  .f-submit { width: 100%; margin-top: 4px; }
+  .f-submit[disabled] { opacity: .7; pointer-events: none; }
+  .f-note { text-align: center; color: var(--ink-3); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+
+  .demo-ok { display: grid; justify-items: center; gap: 14px; padding: 48px 8px; text-align: center; outline: none; }
+  .demo-ok[hidden] { display: none; }
+  .ok-badge { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; color: var(--ok); background: rgba(61, 220, 151, .12); border: 1px solid rgba(61, 220, 151, .4); animation: ok-pop .6s var(--ease); }
+  .ok-badge svg { width: 34px; height: 34px; }
+  @keyframes ok-pop { from { transform: scale(.6); opacity: 0; } }
+  .demo-ok h3 { font-size: clamp(28px, 3vw, 36px); }
+  .demo-ok p { max-width: 40ch; color: var(--ink-2); }
+  .demo-ok .btn { margin-top: 10px; }
+
+  @media (max-width: 960px) { .demo-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .f-row { grid-template-columns: 1fr; } .demo-card { border-radius: 20px; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
+  if (form) {
+    const typeSel = form.querySelector<HTMLSelectElement>('[data-demo-type]')!;
+    const nameLabel = form.querySelector<HTMLElement>('[data-label-business]')!;
+    const nameInput = form.elements.namedItem('business_name') as HTMLInputElement;
+    const msg = form.querySelector<HTMLTextAreaElement>('[data-demo-msg]')!;
+    const errBox = form.querySelector<HTMLElement>('[data-demo-error]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-demo-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-demo-label]')!;
+    const ok = document.querySelector<HTMLElement>('[data-demo-ok]')!;
+    const okText = document.querySelector<HTMLElement>('[data-demo-ok-text]')!;
+
+    const COPY = {
+      tienda: { label: 'Nombre de la tienda', ph: 'Ej.: Minimercado La 14', msg: 'Cuántas cajas tienes, si facturas electrónicamente, qué usas hoy…' },
+      billar: { label: 'Nombre del billar', ph: 'Ej.: Billares El Taco de Oro', msg: 'Cuántas mesas tienes, si cobras por tiempo, si vendes bebidas…' },
+    } as const;
+
+    const applyType = (t: string) => {
+      const c = COPY[t as keyof typeof COPY];
+      if (!c) return;
+      nameLabel.innerHTML = `${c.label} <i>*</i>`;
+      nameInput.placeholder = c.ph;
+      msg.placeholder = c.msg;
+    };
+    typeSel.addEventListener('change', () => applyType(typeSel.value));
+
+    // El popup de bienvenida (u otros botones) pueden preseleccionar el tipo de negocio.
+    addEventListener('tc:demo-type', (e) => {
+      const t = (e as CustomEvent<string>).detail;
+      if (t === 'tienda' || t === 'billar') { typeSel.value = t; applyType(t); }
+    });
+
+    const showError = (text: string) => { errBox.textContent = text; errBox.hidden = false; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      form.querySelectorAll('.bad').forEach((el) => el.classList.remove('bad'));
+
+      const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]')]
+        .filter((el) => (el instanceof HTMLInputElement && el.type === 'checkbox') ? false : !el.checkValidity());
+      invalid.forEach((el) => el.classList.add('bad'));
+      if (invalid.length) { showError('Revisa los campos marcados: faltan datos o el formato no es válido.'); invalid[0].focus(); return; }
+      const fd = new FormData(form);
+      if (!fd.get('accepts_privacy')) { showError('Para contactarte necesitamos tu autorización de tratamiento de datos.'); return; }
+
+      const type = String(fd.get('business_type'));
+      const base = form.dataset[type === 'billar' ? 'apiBillar' : 'apiTienda'];
+      if (!base) { showError('El formulario aún no está disponible. Escríbenos y te atendemos de una.'); return; }
+
+      const params = new URLSearchParams(location.search);
+      const source = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => params.get(k)).filter(Boolean).join(' / ') || document.referrer.replace(/^https?:\/\//, '').slice(0, 120) || 'tendicloud.com';
+      const body = {
+        business_type: type,
+        business_name: String(fd.get('business_name') || '').trim(),
+        contact_name: String(fd.get('contact_name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        city: String(fd.get('city') || '').trim() || null,
+        message: String(fd.get('message') || '').trim() || null,
+        source: source.slice(0, 120),
+        accepts_privacy: true,
+        website: String(fd.get('website') || ''),
+      };
+
+      submit.disabled = true;
+      label.textContent = 'Enviando…';
+      try {
+        const res = await fetch(`${base.replace(/\/$/, '')}/public/v1/demo-requests`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        });
+        if (res.status === 429) throw new Error('Recibimos varias solicitudes desde tu conexión. Intenta de nuevo en un momento.');
+        if (!res.ok) {
+          const j = await res.json().catch(() => null);
+          const first = j?.errors?.[0];
+          throw new Error(first ? `Revisa el campo "${first.field}": ${first.message}` : (j?.detail || 'No pudimos enviar tu solicitud.'));
+        }
+        const j = await res.json();
+        okText.textContent = `${body.contact_name.split(' ')[0]}, ${j.detail.charAt(0).toLowerCase()}${j.detail.slice(1)}`;
+        form.hidden = true;
+        ok.hidden = false;
+        ok.focus();
+      } catch (err) {
+        showError(err instanceof TypeError ? 'No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.' : (err as Error).message);
+      } finally {
+        submit.disabled = false;
+        label.textContent = 'Solicitar demo gratis';
+      }
+    });
+  }
+</script>
